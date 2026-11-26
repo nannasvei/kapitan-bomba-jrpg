@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<title>Kapitan Bomba RPG — Akt I: Piramida</title>
+<style>
+:root{--ink:#111;--paper:#f4ecd8;--hud:#1b1f2a;--gold:#ffcc00;--red:#d62828;--green:#5c7a2e;--hp:#e04848;--wk:#f08c1e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#050608;overflow:hidden;font-family:"Comic Sans MS","Comic Neue",cursive;color:#fff;user-select:none}
+#wrap{position:absolute;left:50%;top:50%;width:960px;height:576px;transform-origin:0 0;background:#000;box-shadow:0 0 0 4px #222,0 0 40px #000}
+#cv{position:absolute;inset:0;width:960px;height:576px;image-rendering:pixelated}
+.hidden{display:none!important}
+.layer{position:absolute;inset:0}
+#maptitle{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:rgba(0,0,0,.75);border:3px solid var(--gold);padding:6px 18px;font-size:22px;font-weight:bold;border-radius:10px;transition:opacity .8s;pointer-events:none;white-space:nowrap}
+#hint{position:absolute;right:10px;bottom:8px;font-size:14px;opacity:.75;text-shadow:0 0 3px #000;pointer-events:none}
+#cut{background:#000;transition:opacity .35s}
+#cut img{position:absolute;left:0;top:0;width:960px;height:540px;object-fit:cover;transition:opacity .35s}
+#cut .noimg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;background:radial-gradient(#3a2a4a,#0b0710)}
+#fade{background:#000;opacity:0;pointer-events:none;transition:opacity .4s}
+#dlg{position:absolute;left:16px;right:16px;bottom:14px;min-height:132px;background:rgba(244,236,216,.97);color:var(--ink);border:4px solid var(--ink);border-radius:14px;padding:14px 18px 14px 128px;font-size:23px;line-height:1.3;box-shadow:6px 6px 0 rgba(0,0,0,.6)}
+#dlg.noface{padding-left:18px}
+#dlg .face{position:absolute;left:14px;top:14px;width:96px;height:96px;image-rendering:pixelated;border:3px solid var(--ink);border-radius:8px;background:#c9b98f}
+#dlg .name{position:absolute;left:120px;top:-20px;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:8px;padding:1px 12px;font-size:19px;font-weight:bold}
+#dlg.noface .name{left:14px}
+#dlg .more{position:absolute;right:14px;bottom:6px;font-size:18px;animation:blink 1s infinite}
+#dlg .snd{position:absolute;right:14px;top:6px;font-size:15px;opacity:.6}
+@keyframes blink{50%{opacity:0}}
+.box{background:rgba(20,24,36,.96);border:4px solid #e8e0c8;border-radius:12px;box-shadow:5px 5px 0 rgba(0,0,0,.6)}
+.opt{padding:4px 12px 4px 30px;font-size:21px;cursor:pointer;position:relative;border-radius:6px}
+.opt.sel{background:rgba(255,204,0,.18)}
+.opt.sel::before{content:"▶";position:absolute;left:8px;color:var(--gold)}
+.opt.off{opacity:.4}
+.opt small{opacity:.7;font-size:15px}
+#title{background:#000 center/cover no-repeat}
+#title .shade{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.82) 58%,rgba(0,0,0,.95))}
+#title h1{position:absolute;left:0;right:0;top:330px;margin:0;text-align:center;font-size:44px;color:var(--gold);text-shadow:3px 3px 0 #000,-2px -2px 0 #000;letter-spacing:1px}
+#title h2{position:absolute;left:0;right:0;top:386px;margin:0;text-align:center;font-size:24px;color:#9fe36b;text-shadow:2px 2px 0 #000}
+#title .menu{position:absolute;left:50%;transform:translateX(-50%);top:430px;width:330px;padding:8px}
+#title .foot{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:13px;opacity:.6}
+#menu{display:flex;gap:12px;padding:16px;background:rgba(0,0,0,.55)}
+#menu .left{width:280px;padding:8px;align-self:flex-start}
+#menu .right{flex:1;padding:14px;overflow:auto}
+#menu .gold{margin-top:10px;padding:6px 12px;font-size:19px;color:var(--gold)}
+.card{display:flex;gap:14px;padding:10px;margin-bottom:10px;border:2px solid #3b4256;border-radius:10px;background:rgba(255,255,255,.04)}
+.card canvas{width:72px;height:72px;image-rendering:pixelated;background:#2b3145;border-radius:8px}
+.card .st{flex:1;font-size:17px}
+.card .st b{font-size:21px}
+.bar{height:12px;background:#000;border:2px solid #000;border-radius:6px;overflow:hidden;margin:3px 0}
+.bar i{display:block;height:100%;background:var(--hp);transition:width .3s}
+.bar.wk i{background:var(--wk)}
+.bar.xp i{background:#6bb7ff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;font-size:16px;opacity:.9}
+.skill{font-size:15px;opacity:.8}
+#battle{background:#000}
+#b-scene{position:absolute;left:0;top:0;width:960px;height:372px;overflow:hidden;background:#111}
+#b-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.1)}
+#b-scene .noimg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:150px;background:radial-gradient(#4a3a2a,#0b0705)}
+#b-scene.shake{animation:shake .35s}
+#b-scene.flash::after{content:"";position:absolute;inset:0;background:#fff;opacity:.6;animation:fl .25s forwards}
+@keyframes fl{to{opacity:0}}
+@keyframes shake{20%{transform:translate(-10px,4px)}40%{transform:translate(8px,-6px)}60%{transform:translate(-6px,3px)}80%{transform:translate(5px,-2px)}}
+#b-enemies{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:8px;max-width:940px}
+.foe{min-width:170px;padding:6px 10px;background:rgba(0,0,0,.72);border:3px solid #000;border-radius:10px;font-size:17px;cursor:pointer;transition:transform .1s}
+.foe .bar{height:9px}
+.foe.sel{border-color:var(--gold);transform:scale(1.06);box-shadow:0 0 12px var(--gold)}
+.foe.dead{opacity:.25;filter:grayscale(1)}
+.foe.hit{animation:shake .3s}
+.foe .tag{font-size:13px;color:#ffd27a}
+#b-log{position:absolute;left:0;right:0;top:322px;height:50px;background:linear-gradient(transparent,rgba(0,0,0,.9) 40%);font-size:20px;padding:16px 18px 0;text-shadow:2px 2px 0 #000;white-space:nowrap;overflow:hidden}
+#b-bottom{position:absolute;left:0;right:0;bottom:0;height:204px;display:flex;gap:10px;padding:10px;background:#151925;border-top:4px solid #e8e0c8}
+#b-party{flex:1;display:flex;gap:10px}
+.pm{flex:1;padding:8px 10px;border:3px solid #3b4256;border-radius:10px;background:#1f2434;position:relative;font-size:16px}
+.pm.act{border-color:var(--gold);box-shadow:0 0 14px rgba(255,204,0,.5)}
+.pm.ko{opacity:.45;filter:grayscale(1)}
+.pm.tgt{border-color:#7cf;box-shadow:0 0 14px #7cf}
+.pm.hit{animation:shake .3s}
+.pm.gone{opacity:.25}
+.pm .head{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.pm canvas{width:52px;height:52px;image-rendering:pixelated;background:#2b3145;border-radius:6px;flex:none}
+.pm b{font-size:19px}
+.pm .num{font-size:14px;opacity:.85;display:flex;justify-content:space-between}
+#b-cmd .opt{font-size:19px;padding:3px 10px 3px 30px}
+.pm .fx{font-size:13px;color:#9fe36b;min-height:16px}
+#b-cmd{width:300px;padding:6px;overflow:auto}
+.pop{position:absolute;font-size:34px;font-weight:bold;color:#fff;text-shadow:3px 3px 0 #000,-2px -2px 0 #000;pointer-events:none;animation:pop 1s forwards;z-index:5}
+.pop.heal{color:#7dff8a}.pop.crit{color:var(--gold);font-size:44px}.pop.miss{color:#ccc}
+@keyframes pop{0%{transform:translateY(10px) scale(.6);opacity:0}20%{transform:translateY(0) scale(1.15);opacity:1}100%{transform:translateY(-50px);opacity:0}}
+#toast{position:absolute;left:50%;top:84px;transform:translateX(-50%);background:rgba(0,0,0,.85);border:3px solid var(--gold);padding:6px 16px;border-radius:10px;font-size:19px;transition:opacity .5s;pointer-events:none}
+#end{background:radial-gradient(#2a1d10,#000);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#end h1{font-size:54px;color:var(--gold);margin:0 0 10px;text-shadow:3px 3px 0 #000}
+#end p{font-size:22px;max-width:760px;margin:6px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="cv" width="320" height="192"></canvas>
+  <div id="maptitle" style="opacity:0"></div>
+  <div id="hint">⌨️ strzałki · Enter = rozmowa · Esc = menu · M = muzyka</div>
+  <div id="cut" class="layer hidden"></div>
+  <div id="battle" class="layer hidden">
+    <div id="b-scene"></div>
+    <div id="b-enemies"></div>
+    <div id="b-log"></div>
+    <div id="b-bottom"><div id="b-party"></div><div id="b-cmd" class="box hidden"></div></div>
+  </div>
+  <div id="menu" class="layer hidden"></div>
+  <div id="dlg" class="hidden"></div>
+  <div id="toast" style="opacity:0"></div>
+  <div id="title" class="layer"></div>
+  <div id="end" class="layer hidden"></div>
+  <div id="fade" class="layer"></div>
+</div>
+<script src="js/sprites.js"></script>
+<script src="js/data.js"></script>
+<script src="js/story.js"></script>
+<script src="js/akt2.js"></script>
+<script src="js/akt3.js"></script>
+<script src="js/engine.js"></script>
+</body>
+</html>
