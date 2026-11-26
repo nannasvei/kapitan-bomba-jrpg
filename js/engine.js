@@ -1057,6 +1057,14 @@ const G = {
   refresh: () => { },
   wait: sleep,
   bump: () => { placePlayer(ST.prevX, ST.prevY, ST.dir); },
+  async blackout() {
+    const cut = $("#cut");
+    cut.classList.remove("hidden");
+    cut.innerHTML = "";
+    cut.style.opacity = 1;
+    picShown = "__black";
+    await sleep(400);
+  },
   async go(map, x, y, dir) {
     await fade(true);
     if (picShown) { $("#cut").classList.add("hidden"); $("#cut").innerHTML = ""; picShown = null; }
@@ -1100,12 +1108,14 @@ const G = {
 const ACTS = {
   1: { icon: "🏛️", roman: "I", title: "Piramida", blurb: "Trumna faraona jedzie do admirała. Co może pójść nie tak?", next: "Dalej: Akt II „Planeta Wojny”.", go: "akt2" },
   2: { icon: "🛷", roman: "II", title: "Planeta Wojny", blurb: "Bomba i Sebek ruszają po minerał do galaktyki Khutas. Torpeda patrzy przez lornetkę.", next: "Dalej: Akt III „Khutas”.", go: "akt3" },
-  3: { icon: "💎", roman: "III", title: "Khutas", blurb: "Kryształ Fiutta w kieszeni. Sebka już nie ma. Torpedy też, i dobrze.", next: "Akt IV „Kilobot” — w przygotowaniu." }
+  3: { icon: "💎", roman: "III", title: "Khutas", blurb: "Kryształ Fiutta w kieszeni. Sebka już nie ma. Torpedy też, i dobrze.", next: "Dalej: Akt IV „Kilobot”.", go: "akt4" },
+  4: { icon: "🏥", roman: "IV", title: "Kilobot", blurb: "Faraon w pył, rdest usechł, Sułtan strzelił. A potem szpital, Bąk z telefonem i Łęcina na trzech fazach. To był sen. Chyba.", next: "🎬 KONIEC GRY. Dzięki za wspólną zemstę faraona." }
 };
 
 const ACT_STARTS = [
   { label: "🛷 Akt II „Planeta Wojny” <small>(poz. 8)</small>", lvl: 8, run: "akt2", flags: { torpeda: true, briefing: true, ksiezyc: true, horda: true, potwor: true, sramKrew: true, ucieczka: true, komnata: true, koniec: true }, inv: { kajzerka: 3, mleczko: 2, syrop: 2, browar: 2, granat: 2, slepaki: 1 }, gold: 300 },
-  { label: "💎 Akt III „Khutas” <small>(poz. 13)</small>", lvl: 13, run: "akt3", flags: { torpeda: true, briefing: true, ksiezyc: true, horda: true, potwor: true, sramKrew: true, ucieczka: true, komnata: true, koniec: true, akt2: true, sanie: true, ulotka: true, woz: true, alarm: true, zakladnik: true, koniec2: true }, inv: { mleczko: 3, syrop: 3, browar: 3, granat: 2, zuk: 3 }, gold: 500 }
+  { label: "💎 Akt III „Khutas” <small>(poz. 13)</small>", lvl: 13, run: "akt3", flags: { torpeda: true, briefing: true, ksiezyc: true, horda: true, potwor: true, sramKrew: true, ucieczka: true, komnata: true, koniec: true, akt2: true, sanie: true, ulotka: true, woz: true, alarm: true, zakladnik: true, koniec2: true }, inv: { mleczko: 3, syrop: 3, browar: 3, granat: 2, zuk: 3 }, gold: 500 },
+  { label: "🤖 Akt IV „Kilobot” <small>(poz. 19)</small>", lvl: 19, run: "akt4", flags: { torpeda: true, briefing: true, ksiezyc: true, horda: true, potwor: true, sramKrew: true, ucieczka: true, komnata: true, koniec: true, akt2: true, sanie: true, ulotka: true, woz: true, alarm: true, zakladnik: true, koniec2: true, akt3: true, mapa: true, pulapka: true, fiutt: true, koniec3: true }, inv: { mleczko: 4, syrop: 3, browar: 3, granat: 2, flaki: 3, magazynek: 3 }, gold: 900 }
 ];
 
 /* ───────── ekran tytułowy ───────── */
